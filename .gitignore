@@ -1,1 +1,26 @@
-node_modules
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build outputs & image cache
+/.next/
+/out/
+/build
+
+# Environment files
+.env*.local
+.env
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# OS files
+.DS_Store
