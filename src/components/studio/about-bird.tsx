@@ -125,7 +125,7 @@ export function AboutBird({ className = "" }: { className?: string }) {
       // In from the upper right on a falling curve; out to the upper left.
       gsap.set(flight, {
         x: bezier(now.along, 0.42, 0.24, 0.035, 0) * width - Math.pow(now.away, 1.5) * width * 0.44,
-        y: bezier(now.along, -0.2, -0.24, -0.11, 0) * height - now.away * height * 0.14,
+        y: bezier(now.along, -0.12, -0.14, -0.06, 0) * height - now.away * height * 0.12,
         scale: 1 + coming * 0.16 + now.away * 0.2,
         autoAlpha: still ? 1 : ramp(0, 0.1, now.approach),
       });

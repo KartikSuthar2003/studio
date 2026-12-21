@@ -349,101 +349,138 @@ function StudioHeader(param) {
                         lineNumber: 181,
                         columnNumber: 9
                     }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
-                        "aria-label": "Primary navigation",
-                        className: "relative hidden md:block",
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "hidden items-center gap-[calc(var(--h)*18)] md:flex",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                "aria-hidden": "true",
-                                className: "flex",
-                                children: links.map((item, index)=>{
-                                    // The joint before this pill opens if either side is hovered.
-                                    const open = active === index || active === index - 1;
-                                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                        "data-reveal": "shape",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                                "aria-label": "Primary navigation",
+                                className: "relative",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                        "aria-hidden": "true",
                                         className: "flex",
-                                        children: [
-                                            index > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                style: {
-                                                    width: open ? SPLIT : 0
-                                                },
-                                                className: "relative transition-[width] duration-500 ".concat(EASE),
-                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                                    viewBox: "0 0 100 27",
-                                                    preserveAspectRatio: "none",
-                                                    className: "absolute left-[calc(var(--h)*-11)] top-0 h-full w-[calc(100%+var(--h)*22)] overflow-visible",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                                        "data-neck": index,
-                                                        d: neckPath(JOINED),
-                                                        fill: "#FFFFFF"
+                                        children: links.map((item, index)=>{
+                                            // The joint before this pill opens if either side is hovered.
+                                            const open = active === index || active === index - 1;
+                                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                "data-reveal": "shape",
+                                                className: "flex",
+                                                children: [
+                                                    index > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        style: {
+                                                            width: open ? SPLIT : 0
+                                                        },
+                                                        className: "relative transition-[width] duration-500 ".concat(EASE),
+                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                                            viewBox: "0 0 100 27",
+                                                            preserveAspectRatio: "none",
+                                                            className: "absolute left-[calc(var(--h)*-11)] top-0 h-full w-[calc(100%+var(--h)*22)] overflow-visible",
+                                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                                                "data-neck": index,
+                                                                d: neckPath(JOINED),
+                                                                fill: "#FFFFFF"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/studio/header.tsx",
+                                                                lineNumber: 282,
+                                                                columnNumber: 27
+                                                            }, this)
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/components/studio/header.tsx",
+                                                            lineNumber: 277,
+                                                            columnNumber: 25
+                                                        }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/studio/header.tsx",
-                                                        lineNumber: 281,
-                                                        columnNumber: 25
+                                                        lineNumber: 273,
+                                                        columnNumber: 23
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "".concat(PILL, " relative z-10 bg-white text-transparent"),
+                                                        children: item.label
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/studio/header.tsx",
+                                                        lineNumber: 286,
+                                                        columnNumber: 21
+                                                    }, this)
+                                                ]
+                                            }, item.href, true, {
+                                                fileName: "[project]/src/components/studio/header.tsx",
+                                                lineNumber: 271,
+                                                columnNumber: 19
+                                            }, this);
+                                        })
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/studio/header.tsx",
+                                        lineNumber: 266,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
+                                        className: "absolute inset-0 z-20 flex",
+                                        onPointerLeave: ()=>setActive(null),
+                                        children: links.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                                "data-reveal": "label",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                                    href: item.href,
+                                                    onPointerEnter: ()=>setActive(index),
+                                                    onFocus: ()=>setActive(index),
+                                                    onBlur: ()=>setActive(null),
+                                                    style: split(index),
+                                                    className: "group relative block outline-none after:absolute after:inset-x-0 after:-inset-y-2 transition-[padding] duration-500 ".concat(EASE),
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                        className: "".concat(PILL, " group-focus-visible:ring-2 group-focus-visible:ring-inset group-focus-visible:ring-[#171717]"),
+                                                        children: item.label
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/components/studio/header.tsx",
+                                                        lineNumber: 307,
+                                                        columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/studio/header.tsx",
-                                                    lineNumber: 276,
-                                                    columnNumber: 23
+                                                    lineNumber: 299,
+                                                    columnNumber: 19
                                                 }, this)
-                                            }, void 0, false, {
+                                            }, item.href, false, {
                                                 fileName: "[project]/src/components/studio/header.tsx",
-                                                lineNumber: 272,
-                                                columnNumber: 21
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "".concat(PILL, " relative z-10 bg-white text-transparent"),
-                                                children: item.label
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/studio/header.tsx",
-                                                lineNumber: 285,
-                                                columnNumber: 19
-                                            }, this)
-                                        ]
-                                    }, item.href, true, {
+                                                lineNumber: 298,
+                                                columnNumber: 17
+                                            }, this))
+                                    }, void 0, false, {
                                         fileName: "[project]/src/components/studio/header.tsx",
-                                        lineNumber: 270,
-                                        columnNumber: 17
-                                    }, this);
-                                })
-                            }, void 0, false, {
+                                        lineNumber: 293,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/src/components/studio/header.tsx",
-                                lineNumber: 265,
+                                lineNumber: 264,
                                 columnNumber: 11
                             }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                className: "absolute inset-0 z-20 flex",
-                                onPointerLeave: ()=>setActive(null),
-                                children: links.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                        "data-reveal": "label",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                            href: item.href,
-                                            onPointerEnter: ()=>setActive(index),
-                                            onFocus: ()=>setActive(index),
-                                            onBlur: ()=>setActive(null),
-                                            style: split(index),
-                                            className: "group relative block outline-none after:absolute after:inset-x-0 after:-inset-y-2 transition-[padding] duration-500 ".concat(EASE),
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "".concat(PILL, " group-focus-visible:ring-2 group-focus-visible:ring-inset group-focus-visible:ring-[#171717]"),
-                                                children: item.label
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/studio/header.tsx",
-                                                lineNumber: 306,
-                                                columnNumber: 19
-                                            }, this)
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/studio/header.tsx",
-                                            lineNumber: 298,
-                                            columnNumber: 17
-                                        }, this)
-                                    }, item.href, false, {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                "data-reveal": "label",
+                                className: "flex items-center gap-[calc(var(--h)*12)]",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        href: "/login",
+                                        className: "rounded-sm px-1.5 py-1 text-[calc(var(--h)*10)] font-semibold uppercase leading-none text-[#171717]/80 transition-colors duration-200 hover:text-[#171717] ".concat(FOCUS_RING),
+                                        children: "Login"
+                                    }, void 0, false, {
                                         fileName: "[project]/src/components/studio/header.tsx",
-                                        lineNumber: 297,
-                                        columnNumber: 15
-                                    }, this))
-                            }, void 0, false, {
+                                        lineNumber: 320,
+                                        columnNumber: 13
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                        href: "/signup",
+                                        className: "".concat(PILL, " bg-[#171717] text-[#F4F2EC] transition-colors duration-300 hover:bg-[#D5E5A3] hover:text-[#171717] ").concat(FOCUS_RING),
+                                        children: "Sign Up"
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/studio/header.tsx",
+                                        lineNumber: 326,
+                                        columnNumber: 13
+                                    }, this)
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/src/components/studio/header.tsx",
-                                lineNumber: 292,
+                                lineNumber: 316,
                                 columnNumber: 11
                             }, this)
                         ]
@@ -468,12 +505,12 @@ function StudioHeader(param) {
                             children: mobileOpen ? "Close" : "Menu"
                         }, void 0, false, {
                             fileName: "[project]/src/components/studio/header.tsx",
-                            lineNumber: 316,
+                            lineNumber: 336,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/studio/header.tsx",
-                        lineNumber: 315,
+                        lineNumber: 335,
                         columnNumber: 9
                     }, this)
                 ]
@@ -496,34 +533,69 @@ function StudioHeader(param) {
                 className: "absolute right-[calc(var(--h)*26)] top-14 max-h-[calc(100svh-4rem)] w-[min(14rem,calc(100vw-2rem))] origin-top-right overflow-y-auto transition-[opacity,translate,scale,visibility] duration-300 md:hidden ".concat(EASE, " ").concat(mobileOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-2 scale-95 opacity-0"),
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
                     className: PANEL,
-                    children: links.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                            style: {
-                                transitionDelay: mobileOpen ? "".concat(60 + index * 40, "ms") : "0ms"
-                            },
-                            className: "transition-[opacity,translate] duration-300 ".concat(EASE, " ").concat(mobileOpen ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"),
+                    children: [
+                        links.map((item, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                                style: {
+                                    transitionDelay: mobileOpen ? "".concat(60 + index * 40, "ms") : "0ms"
+                                },
+                                className: "transition-[opacity,translate] duration-300 ".concat(EASE, " ").concat(mobileOpen ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"),
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                    href: item.href,
+                                    onClick: ()=>setMobileOpen(false),
+                                    className: "flex min-h-12 items-center rounded-md px-3 text-xs font-semibold uppercase transition-colors hover:bg-[#E7E3DA] active:bg-[#E7E3DA] ".concat(FOCUS_RING),
+                                    children: item.label
+                                }, void 0, false, {
+                                    fileName: "[project]/src/components/studio/header.tsx",
+                                    lineNumber: 382,
+                                    columnNumber: 15
+                                }, this)
+                            }, item.href, false, {
+                                fileName: "[project]/src/components/studio/header.tsx",
+                                lineNumber: 375,
+                                columnNumber: 13
+                            }, this)),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                            className: "mt-1 border-t border-[#171717]/10 pt-1",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
-                                href: item.href,
+                                href: "/login",
                                 onClick: ()=>setMobileOpen(false),
-                                className: "flex min-h-12 items-center rounded-md px-3 text-xs font-semibold uppercase transition-colors hover:bg-[#E7E3DA] active:bg-[#E7E3DA] ".concat(FOCUS_RING),
-                                children: item.label
+                                className: "flex min-h-11 items-center rounded-md px-3 text-xs font-semibold uppercase text-[#171717]/80 transition-colors hover:bg-[#E7E3DA] hover:text-[#171717] ".concat(FOCUS_RING),
+                                children: "Login"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/studio/header.tsx",
-                                lineNumber: 362,
-                                columnNumber: 15
+                                lineNumber: 392,
+                                columnNumber: 13
                             }, this)
-                        }, item.href, false, {
+                        }, void 0, false, {
                             fileName: "[project]/src/components/studio/header.tsx",
-                            lineNumber: 355,
-                            columnNumber: 13
-                        }, this))
-                }, void 0, false, {
+                            lineNumber: 391,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                href: "/signup",
+                                onClick: ()=>setMobileOpen(false),
+                                className: "mt-1 flex min-h-11 items-center justify-center rounded-md bg-[#171717] px-3 text-xs font-semibold uppercase text-[#F4F2EC] transition-colors hover:bg-[#D5E5A3] hover:text-[#171717] ".concat(FOCUS_RING),
+                                children: "Sign Up"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/studio/header.tsx",
+                                lineNumber: 401,
+                                columnNumber: 13
+                            }, this)
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/studio/header.tsx",
+                            lineNumber: 400,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
                     fileName: "[project]/src/components/studio/header.tsx",
-                    lineNumber: 353,
+                    lineNumber: 373,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/studio/header.tsx",
-                lineNumber: 336,
+                lineNumber: 356,
                 columnNumber: 7
             }, this)
         ]
@@ -965,6 +1037,9 @@ function StudioShowcase() {
     useIsomorphicLayoutEffect({
         "StudioShowcase.useIsomorphicLayoutEffect": ()=>{
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].registerPlugin(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$ScrollTrigger$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ScrollTrigger"]);
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$ScrollTrigger$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ScrollTrigger"].config({
+                ignoreMobileResize: true
+            });
             const root = rootRef.current;
             if (!root) return;
             const ctx = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].context({
@@ -1145,30 +1220,30 @@ function StudioShowcase() {
                                     className: "object-cover object-[66%_50%] sm:object-center stacked:object-[66%_50%]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/studio/showcase.tsx",
-                                    lineNumber: 189,
+                                    lineNumber: 190,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                lineNumber: 188,
+                                lineNumber: 189,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/5 sm:bg-gradient-to-r sm:from-black/65 sm:via-black/35 sm:to-transparent stacked:bg-gradient-to-t stacked:from-black/85 stacked:via-black/50 stacked:to-black/5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                lineNumber: 199,
+                                lineNumber: 200,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, slide.id, true, {
                         fileName: "[project]/src/components/studio/showcase.tsx",
-                        lineNumber: 183,
+                        lineNumber: 184,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/components/studio/showcase.tsx",
-                lineNumber: 181,
+                lineNumber: 182,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1187,12 +1262,12 @@ function StudioShowcase() {
                                             children: String(index + 1).padStart(2, "0")
                                         }, slide.id, false, {
                                             fileName: "[project]/src/components/studio/showcase.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 211,
                                             columnNumber: 17
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/studio/showcase.tsx",
-                                    lineNumber: 208,
+                                    lineNumber: 209,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1202,12 +1277,12 @@ function StudioShowcase() {
                                         className: "h-full w-full origin-left scale-x-0 bg-white/80"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                        lineNumber: 222,
+                                        lineNumber: 223,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/studio/showcase.tsx",
-                                    lineNumber: 221,
+                                    lineNumber: 222,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1215,13 +1290,13 @@ function StudioShowcase() {
                                     children: "Built to Last"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/studio/showcase.tsx",
-                                    lineNumber: 227,
+                                    lineNumber: 228,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/studio/showcase.tsx",
-                            lineNumber: 207,
+                            lineNumber: 208,
                             columnNumber: 11
                         }, this),
                         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$studio$2f$showcase$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SHOWCASE_SLIDES"].map((slide, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
@@ -1240,14 +1315,14 @@ function StudioShowcase() {
                                                 className: "h-1.5 w-1.5 rounded-full bg-[#171717]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                                lineNumber: 246,
+                                                lineNumber: 247,
                                                 columnNumber: 17
                                             }, this),
                                             slide.tag
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                        lineNumber: 241,
+                                        lineNumber: 242,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1260,19 +1335,19 @@ function StudioShowcase() {
                                                         children: word
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                                        lineNumber: 256,
+                                                        lineNumber: 257,
                                                         columnNumber: 21
                                                     }, this),
                                                     " "
                                                 ]
                                             }, "".concat(word, "-").concat(wordIndex), true, {
                                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                                lineNumber: 255,
+                                                lineNumber: 256,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                        lineNumber: 253,
+                                        lineNumber: 254,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1289,12 +1364,12 @@ function StudioShowcase() {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                                        lineNumber: 269,
+                                                        lineNumber: 270,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/studio/showcase.tsx",
-                                                    lineNumber: 268,
+                                                    lineNumber: 269,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1302,24 +1377,24 @@ function StudioShowcase() {
                                                     children: slide.cta
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/studio/showcase.tsx",
-                                                    lineNumber: 274,
+                                                    lineNumber: 275,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/studio/showcase.tsx",
-                                            lineNumber: 264,
+                                            lineNumber: 265,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                        lineNumber: 263,
+                                        lineNumber: 264,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, slide.id, true, {
                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                lineNumber: 234,
+                                lineNumber: 235,
                                 columnNumber: 13
                             }, this)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1331,13 +1406,13 @@ function StudioShowcase() {
                                     "aria-hidden": "true"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/studio/showcase.tsx",
-                                    lineNumber: 284,
+                                    lineNumber: 285,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/studio/showcase.tsx",
-                            lineNumber: 282,
+                            lineNumber: 283,
                             columnNumber: 11
                         }, this),
                         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$studio$2f$showcase$2d$data$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SHOWCASE_SLIDES"].map((slide, index)=>slide.card && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1353,7 +1428,7 @@ function StudioShowcase() {
                                                 children: slide.card.title
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                                lineNumber: 299,
+                                                lineNumber: 300,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1365,19 +1440,19 @@ function StudioShowcase() {
                                                         "aria-hidden": "true"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                                        lineNumber: 304,
+                                                        lineNumber: 305,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                                lineNumber: 302,
+                                                lineNumber: 303,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                        lineNumber: 298,
+                                        lineNumber: 299,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1394,35 +1469,35 @@ function StudioShowcase() {
                                             className: "object-cover object-[64%_50%]"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/studio/showcase.tsx",
-                                            lineNumber: 312,
+                                            lineNumber: 313,
                                             columnNumber: 21
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/studio/showcase.tsx",
-                                        lineNumber: 307,
+                                        lineNumber: 308,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, slide.id, true, {
                                 fileName: "[project]/src/components/studio/showcase.tsx",
-                                lineNumber: 290,
+                                lineNumber: 291,
                                 columnNumber: 17
                             }, this))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/studio/showcase.tsx",
-                    lineNumber: 205,
+                    lineNumber: 206,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/studio/showcase.tsx",
-                lineNumber: 204,
+                lineNumber: 205,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/studio/showcase.tsx",
-        lineNumber: 174,
+        lineNumber: 175,
         columnNumber: 5
     }, this);
 }
@@ -4465,7 +4540,7 @@ function AboutBird(param) {
                     // In from the upper right on a falling curve; out to the upper left.
                     __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].set(flight, {
                         x: bezier(now.along, 0.42, 0.24, 0.035, 0) * width - Math.pow(now.away, 1.5) * width * 0.44,
-                        y: bezier(now.along, -0.2, -0.24, -0.11, 0) * height - now.away * height * 0.14,
+                        y: bezier(now.along, -0.12, -0.14, -0.06, 0) * height - now.away * height * 0.12,
                         scale: 1 + coming * 0.16 + now.away * 0.2,
                         autoAlpha: still ? 1 : ramp(0, 0.1, now.approach)
                     });
@@ -5307,7 +5382,7 @@ const useIsomorphicLayoutEffect = ("TURBOPACK compile-time truthy", 1) ? __TURBO
 /**
  * Sizes shared by the hero layers. --art is the sculpture's width, --type the
  * wordmark size and --apex where the top of the sculpture sits.
- */ const HERO_VARS = "[--art:min(78vw,150svh)] [--type:min(13.2vw,26svh)] [--apex:calc(54svh-64px)] stacked:[--art:148vw] stacked:[--type:21vw] stacked:[--apex:calc(46svh-64px)] stacked:sm:[--art:112vw] stacked:sm:[--type:19vw]";
+ */ const HERO_VARS = "[--art:min(78vw,150svh)] [--type:min(13.2vw,26svh)] [--apex:calc(42svh-64px)] stacked:[--art:148vw] stacked:[--type:21vw] stacked:[--apex:calc(36svh-64px)] stacked:sm:[--art:112vw] stacked:sm:[--type:19vw]";
 function StudioAbout() {
     _s();
     const rootRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);

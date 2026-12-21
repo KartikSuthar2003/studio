@@ -30,6 +30,7 @@ export function StudioShowcase() {
   // Scroll-linked motion: picture lag, progress hairline and active slide.
   useIsomorphicLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const root = rootRef.current;
     if (!root) return;
 

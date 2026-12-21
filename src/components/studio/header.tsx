@@ -260,57 +260,77 @@ export function StudioHeader({ links = STUDIO_NAV_LINKS }: StudioHeaderProps) {
           </div>
         </div>
 
-        <nav aria-label="Primary navigation" className="relative hidden md:block">
-          {/* White shapes only: pills and the necks between them. */}
-          <ul aria-hidden="true" className="flex">
-            {links.map((item, index) => {
-              // The joint before this pill opens if either side is hovered.
-              const open = active === index || active === index - 1;
-              return (
-                <li key={item.href} data-reveal="shape" className="flex">
-                  {index > 0 && (
-                    <span
-                      style={{ width: open ? SPLIT : 0 }}
-                      className={`relative transition-[width] duration-500 ${EASE}`}
-                    >
-                      <svg
-                        viewBox="0 0 100 27"
-                        preserveAspectRatio="none"
-                        className="absolute left-[calc(var(--h)*-11)] top-0 h-full w-[calc(100%+var(--h)*22)] overflow-visible"
+        <div className="hidden items-center gap-[calc(var(--h)*18)] md:flex">
+          <nav aria-label="Primary navigation" className="relative">
+            {/* White shapes only: pills and the necks between them. */}
+            <ul aria-hidden="true" className="flex">
+              {links.map((item, index) => {
+                // The joint before this pill opens if either side is hovered.
+                const open = active === index || active === index - 1;
+                return (
+                  <li key={item.href} data-reveal="shape" className="flex">
+                    {index > 0 && (
+                      <span
+                        style={{ width: open ? SPLIT : 0 }}
+                        className={`relative transition-[width] duration-500 ${EASE}`}
                       >
-                        <path data-neck={index} d={neckPath(JOINED)} fill="#FFFFFF" />
-                      </svg>
+                        <svg
+                          viewBox="0 0 100 27"
+                          preserveAspectRatio="none"
+                          className="absolute left-[calc(var(--h)*-11)] top-0 h-full w-[calc(100%+var(--h)*22)] overflow-visible"
+                        >
+                          <path data-neck={index} d={neckPath(JOINED)} fill="#FFFFFF" />
+                        </svg>
+                      </span>
+                    )}
+                    <span className={`${PILL} relative z-10 bg-white text-transparent`}>
+                      {item.label}
                     </span>
-                  )}
-                  <span className={`${PILL} relative z-10 bg-white text-transparent`}>
-                    {item.label}
-                  </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <ul
+              className="absolute inset-0 z-20 flex"
+              onPointerLeave={() => setActive(null)}
+            >
+              {links.map((item, index) => (
+                <li key={item.href} data-reveal="label">
+                  <Link
+                    href={item.href}
+                    onPointerEnter={() => setActive(index)}
+                    onFocus={() => setActive(index)}
+                    onBlur={() => setActive(null)}
+                    style={split(index)}
+                    className={`group relative block outline-none after:absolute after:inset-x-0 after:-inset-y-2 transition-[padding] duration-500 ${EASE}`}
+                  >
+                    <span className={`${PILL} group-focus-visible:ring-2 group-focus-visible:ring-inset group-focus-visible:ring-[#171717]`}>
+                      {item.label}
+                    </span>
+                  </Link>
                 </li>
-              );
-            })}
-          </ul>
-          <ul
-            className="absolute inset-0 z-20 flex"
-            onPointerLeave={() => setActive(null)}
+              ))}
+            </ul>
+          </nav>
+
+          <div
+            data-reveal="label"
+            className="flex items-center gap-[calc(var(--h)*12)]"
           >
-            {links.map((item, index) => (
-              <li key={item.href} data-reveal="label">
-                <Link
-                  href={item.href}
-                  onPointerEnter={() => setActive(index)}
-                  onFocus={() => setActive(index)}
-                  onBlur={() => setActive(null)}
-                  style={split(index)}
-                  className={`group relative block outline-none after:absolute after:inset-x-0 after:-inset-y-2 transition-[padding] duration-500 ${EASE}`}
-                >
-                  <span className={`${PILL} group-focus-visible:ring-2 group-focus-visible:ring-inset group-focus-visible:ring-[#171717]`}>
-                    {item.label}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+            <Link
+              href="/login"
+              className={`rounded-sm px-1.5 py-1 text-[calc(var(--h)*10)] font-semibold uppercase leading-none text-[#171717]/80 transition-colors duration-200 hover:text-[#171717] ${FOCUS_RING}`}
+            >
+              Login
+            </Link>
+            <Link
+              href="/signup"
+              className={`${PILL} bg-[#171717] text-[#F4F2EC] transition-colors duration-300 hover:bg-[#D5E5A3] hover:text-[#171717] ${FOCUS_RING}`}
+            >
+              Sign Up
+            </Link>
+          </div>
+        </div>
 
         <div data-reveal="label" className="md:hidden">
           <button
@@ -368,6 +388,24 @@ export function StudioHeader({ links = STUDIO_NAV_LINKS }: StudioHeaderProps) {
               </Link>
             </li>
           ))}
+          <li className="mt-1 border-t border-[#171717]/10 pt-1">
+            <Link
+              href="/login"
+              onClick={() => setMobileOpen(false)}
+              className={`flex min-h-11 items-center rounded-md px-3 text-xs font-semibold uppercase text-[#171717]/80 transition-colors hover:bg-[#E7E3DA] hover:text-[#171717] ${FOCUS_RING}`}
+            >
+              Login
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/signup"
+              onClick={() => setMobileOpen(false)}
+              className={`mt-1 flex min-h-11 items-center justify-center rounded-md bg-[#171717] px-3 text-xs font-semibold uppercase text-[#F4F2EC] transition-colors hover:bg-[#D5E5A3] hover:text-[#171717] ${FOCUS_RING}`}
+            >
+              Sign Up
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>

@@ -25,7 +25,7 @@ const useIsomorphicLayoutEffect =
  * wordmark size and --apex where the top of the sculpture sits.
  */
 const HERO_VARS =
-  "[--art:min(78vw,150svh)] [--type:min(13.2vw,26svh)] [--apex:calc(54svh-64px)] stacked:[--art:148vw] stacked:[--type:21vw] stacked:[--apex:calc(46svh-64px)] stacked:sm:[--art:112vw] stacked:sm:[--type:19vw]";
+  "[--art:min(78vw,150svh)] [--type:min(13.2vw,26svh)] [--apex:calc(42svh-64px)] stacked:[--art:148vw] stacked:[--type:21vw] stacked:[--apex:calc(36svh-64px)] stacked:sm:[--art:112vw] stacked:sm:[--type:19vw]";
 
 /**
  * About page: an oversized wordmark behind a sculpture, then a pinned
