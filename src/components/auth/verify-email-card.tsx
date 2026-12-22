@@ -1,14 +1,18 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { ArrowUpRight, MailCheck, RotateCw } from "lucide-react";
+import { sendEmailVerification } from "firebase/auth";
+import { ArrowLeft, ArrowUpRight, MailCheck, RotateCw } from "lucide-react";
 import { useEffect, useState } from "react";
+import { auth } from "@/lib/firebase";
+import { useAuth } from "@/setup";
 import { AuthAlert, AuthLink } from "./auth-ui";
 
 export function VerifyEmailCard() {
   const searchParams = useSearchParams();
+  const { user } = useAuth();
   const emailParam = searchParams.get("email")?.trim();
-  const displayEmail = emailParam || "you@studio.design";
+  const displayEmail = emailParam || user?.email || "your registered email";
 
   const [resending, setResending] = useState(false);
   const [cooldown, setCooldown] = useState(0);
@@ -25,8 +29,9 @@ export function VerifyEmailCard() {
     setResending(true);
     setStatusMessage(null);
     try {
-      // TODO: Replace with Firebase sendEmailVerification(auth.currentUser)
-      await new Promise((resolve) => setTimeout(resolve, 550));
+      if (auth.currentUser) {
+        await sendEmailVerification(auth.currentUser);
+      }
       setStatusMessage("A new verification link has been sent.");
       setCooldown(30);
     } finally {
@@ -82,6 +87,16 @@ export function VerifyEmailCard() {
               ? "Sending..."
               : "Resend verification email"}
         </button>
+
+        <div className="pt-2 text-center">
+          <AuthLink
+            href="/login"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52514D] transition-colors hover:text-[#171717]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            Back to sign in
+          </AuthLink>
+        </div>
       </div>
     </div>
   );

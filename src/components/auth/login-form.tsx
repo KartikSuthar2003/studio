@@ -1,7 +1,17 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import { FirebaseError } from "firebase/app";
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  setPersistence,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 import { Lock, Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { auth } from "@/lib/firebase";
+import { useAuth } from "@/setup";
 import {
   AuthAlert,
   AuthCheckbox,
@@ -13,7 +23,36 @@ import {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function getLoginErrorMessage(error: unknown): string {
+  if (error instanceof FirebaseError) {
+    switch (error.code) {
+      case "auth/invalid-credential":
+      case "auth/user-not-found":
+      case "auth/wrong-password":
+        return "Invalid email or password. Please try again.";
+      case "auth/user-disabled":
+        return "This account has been disabled. Please contact support.";
+      case "auth/too-many-requests":
+        return "Too many failed attempts. Please wait a moment and try again.";
+      case "auth/popup-closed-by-user":
+      case "auth/cancelled-popup-request":
+        return "Google sign-in was cancelled.";
+      case "auth/popup-blocked":
+        return "Popup was blocked by your browser. Please allow popups and try again.";
+      case "auth/account-exists-with-different-credential":
+        return "An account already exists with this email using a different sign-in method.";
+      case "auth/network-request-failed":
+        return "Network error. Check your connection and try again.";
+      default:
+        return "Unable to sign in. Please check your credentials.";
+    }
+  }
+  return "Unable to sign in. Please check your credentials.";
+}
+
 export function LoginForm() {
+  const router = useRouter();
+  const { signInWithGoogle } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(true);
@@ -43,11 +82,24 @@ export function LoginForm() {
 
     setLoading(true);
     try {
-      // TODO: Replace with Firebase signInWithEmailAndPassword(auth, email, password)
-      await new Promise((resolve) => setTimeout(resolve, 650));
-      setSuccessMessage("Signed in successfully. Redirecting to your workspace...");
-    } catch {
-      setFormError("Unable to sign in. Please check your credentials.");
+      await setPersistence(
+        auth,
+        rememberMe ? browserLocalPersistence : browserSessionPersistence
+      );
+      const credential = await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      );
+      if (!credential.user.emailVerified) {
+        setSuccessMessage("Please verify your email to continue...");
+        router.push(`/verify-email?email=${encodeURIComponent(email.trim())}`);
+        return;
+      }
+      setSuccessMessage("Signed in successfully. Redirecting to Studio...");
+      router.push("/");
+    } catch (error) {
+      setFormError(getLoginErrorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -66,7 +118,11 @@ export function LoginForm() {
           autoComplete="email"
           placeholder="you@studio.design"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          disabled={loading}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+          }}
           error={fieldErrors.email}
           leftIcon={<Mail className="h-4 w-4" />}
           required
@@ -81,7 +137,11 @@ export function LoginForm() {
           autoComplete="current-password"
           placeholder="Enter your password"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          disabled={loading}
+          onChange={(e) => {
+            setPassword(e.target.value);
+            if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: undefined }));
+          }}
           error={fieldErrors.password}
           leftIcon={<Lock className="h-4 w-4" />}
           labelAction={
@@ -119,10 +179,19 @@ export function LoginForm() {
 
         <AuthGoogleButton
           isLoading={loading}
-          onClick={() => {
-            // TODO: Replace with Firebase signInWithPopup(auth, new GoogleAuthProvider())
+          onClick={async () => {
             setFormError(null);
-            setSuccessMessage("Google sign-in will connect once Firebase Auth is configured.");
+            setSuccessMessage(null);
+            setLoading(true);
+            try {
+              await signInWithGoogle();
+              setSuccessMessage("Signed in with Google. Redirecting to Studio...");
+              router.push("/");
+            } catch (error) {
+              setFormError(getLoginErrorMessage(error));
+            } finally {
+              setLoading(false);
+            }
           }}
         />
       </div>

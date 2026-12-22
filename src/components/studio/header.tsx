@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
-import { Search, X } from "lucide-react";
+import { LogOut, Search, X } from "lucide-react";
 import {
   useEffect,
   useLayoutEffect,
@@ -11,6 +11,7 @@ import {
   useState,
   type FormEvent,
 } from "react";
+import { useAuth } from "@/setup";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -56,14 +57,35 @@ const PANEL =
  */
 export function StudioHeader({ links = STUDIO_NAV_LINKS }: StudioHeaderProps) {
   const router = useRouter();
+  const { user, loading: authLoading, logout } = useAuth();
   const headerRef = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
+  const profileRef = useRef<HTMLDivElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<number | null>(null);
+
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await logout();
+      setProfileOpen(false);
+      setMobileOpen(false);
+      router.push("/");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
+
+  const userLabel =
+    user?.displayName?.trim() || user?.email?.split("@")[0] || "Account";
+  const userInitial = userLabel.charAt(0).toUpperCase();
 
   const results = links.filter((item) =>
     item.label.toLowerCase().includes(query.trim().toLowerCase())
@@ -317,18 +339,79 @@ export function StudioHeader({ links = STUDIO_NAV_LINKS }: StudioHeaderProps) {
             data-reveal="label"
             className="flex items-center gap-[calc(var(--h)*12)]"
           >
-            <Link
-              href="/login"
-              className={`rounded-sm px-1.5 py-1 text-[calc(var(--h)*10)] font-semibold uppercase leading-none text-[#171717]/80 transition-colors duration-200 hover:text-[#171717] ${FOCUS_RING}`}
-            >
-              Login
-            </Link>
-            <Link
-              href="/signup"
-              className={`${PILL} bg-[#171717] text-[#F4F2EC] transition-colors duration-300 hover:bg-[#D5E5A3] hover:text-[#171717] ${FOCUS_RING}`}
-            >
-              Sign Up
-            </Link>
+            {authLoading ? (
+              <span
+                aria-hidden="true"
+                className="h-[calc(var(--h)*27)] w-24 animate-pulse rounded-[calc(var(--h)*11)] bg-[#171717]/8"
+              />
+            ) : user ? (
+              <div ref={profileRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen((prev) => !prev)}
+                  aria-expanded={profileOpen}
+                  aria-haspopup="menu"
+                  className={`inline-flex h-[calc(var(--h)*27)] cursor-pointer items-center gap-2 rounded-[calc(var(--h)*11)] bg-white pl-1.5 pr-3 text-[calc(var(--h)*10)] font-semibold uppercase leading-none text-[#171717] ring-1 ring-[#171717]/10 transition-colors duration-200 hover:bg-[#EBE7DF] ${FOCUS_RING}`}
+                >
+                  <span className="flex h-[calc(var(--h)*19)] w-[calc(var(--h)*19)] items-center justify-center rounded-full bg-[#D5E5A3] text-[calc(var(--h)*9)] font-bold text-[#171717]">
+                    {userInitial}
+                  </span>
+                  <span className="max-w-[9rem] truncate">{userLabel}</span>
+                </button>
+
+                {profileOpen && (
+                  <div
+                    role="menu"
+                    className={`absolute right-0 top-11 w-56 ${PANEL}`}
+                  >
+                    <div className="border-b border-[#171717]/8 px-3 py-2">
+                      <p className="truncate text-xs font-semibold text-[#171717]">
+                        {user.displayName || "Studio Member"}
+                      </p>
+                      <p className="truncate text-[11px] text-[#6F6D66]">
+                        {user.email}
+                      </p>
+                    </div>
+                    {!user.emailVerified && (
+                      <Link
+                        href={`/verify-email?email=${encodeURIComponent(user.email ?? "")}`}
+                        onClick={() => setProfileOpen(false)}
+                        role="menuitem"
+                        className="mt-1 flex items-center justify-between rounded-md bg-[#D5E5A3]/45 px-3 py-2 text-[12px] font-medium text-[#171717] transition-colors hover:bg-[#D5E5A3]"
+                      >
+                        <span>Verify email</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#171717]" />
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      disabled={loggingOut}
+                      onClick={handleLogout}
+                      className="mt-1 flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-[12px] font-medium text-[#171717] transition-colors hover:bg-[#E7E3DA] disabled:opacity-50"
+                    >
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{loggingOut ? "Signing out..." : "Logout"}</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className={`rounded-sm px-1.5 py-1 text-[calc(var(--h)*10)] font-semibold uppercase leading-none text-[#171717]/80 transition-colors duration-200 hover:text-[#171717] ${FOCUS_RING}`}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  className={`${PILL} bg-[#171717] text-[#F4F2EC] transition-colors duration-300 hover:bg-[#D5E5A3] hover:text-[#171717] ${FOCUS_RING}`}
+                >
+                  Sign Up
+                </Link>
+              </>
+            )}
           </div>
         </div>
 
@@ -388,24 +471,61 @@ export function StudioHeader({ links = STUDIO_NAV_LINKS }: StudioHeaderProps) {
               </Link>
             </li>
           ))}
-          <li className="mt-1 border-t border-[#171717]/10 pt-1">
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className={`flex min-h-11 items-center rounded-md px-3 text-xs font-semibold uppercase text-[#171717]/80 transition-colors hover:bg-[#E7E3DA] hover:text-[#171717] ${FOCUS_RING}`}
-            >
-              Login
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/signup"
-              onClick={() => setMobileOpen(false)}
-              className={`mt-1 flex min-h-11 items-center justify-center rounded-md bg-[#171717] px-3 text-xs font-semibold uppercase text-[#F4F2EC] transition-colors hover:bg-[#D5E5A3] hover:text-[#171717] ${FOCUS_RING}`}
-            >
-              Sign Up
-            </Link>
-          </li>
+          {user ? (
+            <>
+              <li className="mt-1 border-t border-[#171717]/10 px-3 py-2">
+                <p className="truncate text-xs font-semibold text-[#171717]">
+                  {userLabel}
+                </p>
+                <p className="truncate text-[11px] text-[#6F6D66]">
+                  {user.email}
+                </p>
+              </li>
+              {!user.emailVerified && (
+                <li>
+                  <Link
+                    href={`/verify-email?email=${encodeURIComponent(user.email ?? "")}`}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex min-h-10 items-center rounded-md bg-[#D5E5A3]/45 px-3 text-xs font-semibold uppercase text-[#171717] ${FOCUS_RING}`}
+                  >
+                    Verify Email
+                  </Link>
+                </li>
+              )}
+              <li>
+                <button
+                  type="button"
+                  disabled={loggingOut}
+                  onClick={handleLogout}
+                  className={`mt-1 flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#171717] px-3 text-xs font-semibold uppercase text-[#F4F2EC] transition-colors hover:bg-[#D5E5A3] hover:text-[#171717] disabled:opacity-50 ${FOCUS_RING}`}
+                >
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{loggingOut ? "Signing out..." : "Logout"}</span>
+                </button>
+              </li>
+            </>
+          ) : (
+            <>
+              <li className="mt-1 border-t border-[#171717]/10 pt-1">
+                <Link
+                  href="/login"
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-11 items-center rounded-md px-3 text-xs font-semibold uppercase text-[#171717]/80 transition-colors hover:bg-[#E7E3DA] hover:text-[#171717] ${FOCUS_RING}`}
+                >
+                  Login
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/signup"
+                  onClick={() => setMobileOpen(false)}
+                  className={`mt-1 flex min-h-11 items-center justify-center rounded-md bg-[#171717] px-3 text-xs font-semibold uppercase text-[#F4F2EC] transition-colors hover:bg-[#D5E5A3] hover:text-[#171717] ${FOCUS_RING}`}
+                >
+                  Sign Up
+                </Link>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
     </header>

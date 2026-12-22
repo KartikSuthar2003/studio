@@ -222,7 +222,7 @@ export function AuthShell({
         <section className="mx-auto w-full max-w-[460px] lg:col-span-6">
           <div
             data-auth-card
-            className="rounded-2xl border border-[#171717]/10 bg-[#FBFAF7] p-6 shadow-[0_24px_60px_-24px_rgba(23,23,23,0.12)] sm:p-9"
+            className="rounded-2xl border border-[#171717]/10 bg-[#FBFAF7] p-5 shadow-[0_24px_60px_-24px_rgba(23,23,23,0.12)] sm:p-9"
           >
             <div className="mb-7 space-y-2">
               <p

@@ -1,6 +1,13 @@
 "use client";
 
 import {
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+  type User,
+} from "firebase/auth";
+import {
   createContext,
   useCallback,
   useContext,
@@ -10,6 +17,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { auth } from "@/lib/firebase";
 import type { ResolvedTheme, ThemeMode } from "@/types";
 import {
   THEME_STORAGE_KEY,
@@ -111,6 +119,53 @@ export function useTheme(): ThemeContextValue {
   return context;
 }
 
+interface AuthContextValue {
+  user: User | null;
+  loading: boolean;
+  signInWithGoogle: () => Promise<void>;
+  logout: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+      setUser(nextUser);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const signInWithGoogle = useCallback(async () => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+    await signInWithPopup(auth, provider);
+  }, []);
+
+  const logout = useCallback(async () => {
+    await signOut(auth);
+  }, []);
+
+  const value = useMemo<AuthContextValue>(
+    () => ({ user, loading, signInWithGoogle, logout }),
+    [user, loading, signInWithGoogle, logout]
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth(): AuthContextValue {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth must be used within AppProviders / AuthProvider.");
+  }
+  return context;
+}
+
 interface AppProvidersProps {
   children: ReactNode;
   defaultTheme?: ThemeMode;
@@ -122,6 +177,8 @@ interface AppProvidersProps {
  */
 export function AppProviders({ children, defaultTheme }: AppProvidersProps) {
   return (
-    <ThemeProvider defaultTheme={defaultTheme}>{children}</ThemeProvider>
+    <ThemeProvider defaultTheme={defaultTheme}>
+      <AuthProvider>{children}</AuthProvider>
+    </ThemeProvider>
   );
 }

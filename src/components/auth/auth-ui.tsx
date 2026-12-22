@@ -97,7 +97,8 @@ export function AuthField({
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={showPassword ? "Hide password" : "Show password"}
             aria-pressed={showPassword}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#6F6D66] transition-colors hover:bg-[#171717]/5 hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] cursor-pointer"
+            title={showPassword ? "Hide password" : "Show password"}
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#6F6D66] transition-all duration-150 hover:bg-[#EBE7DF] hover:text-[#171717] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] cursor-pointer"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -223,7 +224,7 @@ export function AuthGoogleButton({
       onClick={onClick}
       disabled={isLoading}
       aria-busy={isLoading || undefined}
-      className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#171717]/15 bg-[#FFFFFF] py-2.5 px-5 text-xs font-medium tracking-[0.01em] text-[#171717] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-[#F4F2EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBFAF7] disabled:pointer-events-none disabled:opacity-60"
+      className="inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#171717]/15 bg-[#FFFFFF] py-2.5 px-5 text-xs font-medium tracking-[0.01em] text-[#171717] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#171717]/30 hover:bg-[#EBE7DF]/60 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBFAF7] disabled:pointer-events-none disabled:opacity-60"
     >
       {isLoading ? (
         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
