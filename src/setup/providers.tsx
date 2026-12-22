@@ -17,7 +17,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { auth } from "@/lib/firebase";
+import { getFirebaseAuth } from "@/lib/firebase";
 import type { ResolvedTheme, ThemeMode } from "@/types";
 import {
   THEME_STORAGE_KEY,
@@ -133,6 +133,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const auth = getFirebaseAuth();
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setLoading(false);
@@ -141,12 +142,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
+    const auth = getFirebaseAuth();
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
     await signInWithPopup(auth, provider);
   }, []);
 
   const logout = useCallback(async () => {
+    const auth = getFirebaseAuth();
     await signOut(auth);
   }, []);
 

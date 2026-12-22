@@ -9,7 +9,7 @@ import {
 } from "firebase/auth";
 import { Lock, Mail, User } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { auth } from "@/lib/firebase";
+import { getFirebaseAuth } from "@/lib/firebase";
 import { useAuth } from "@/setup";
 import {
   AuthAlert,
@@ -97,6 +97,7 @@ export function SignupForm() {
 
     setLoading(true);
     try {
+      const auth = getFirebaseAuth();
       const credential = await createUserWithEmailAndPassword(
         auth,
         email.trim(),

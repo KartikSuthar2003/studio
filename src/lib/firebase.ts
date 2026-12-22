@@ -11,13 +11,38 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-/**
- * Singleton Firebase App instance safe for Next.js App Router SSR & HMR.
- */
-export const app: FirebaseApp =
-  getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+const REQUIRED_FIREBASE_VARS = [
+  ["NEXT_PUBLIC_FIREBASE_API_KEY", firebaseConfig.apiKey],
+  ["NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN", firebaseConfig.authDomain],
+  ["NEXT_PUBLIC_FIREBASE_PROJECT_ID", firebaseConfig.projectId],
+  ["NEXT_PUBLIC_FIREBASE_APP_ID", firebaseConfig.appId],
+] as const;
 
 /**
- * Reusable Firebase Authentication instance.
+ * Returns the singleton Firebase App instance, validating required public env vars
+ * on demand so Next.js static prerendering never fails at module import time.
  */
-export const auth: Auth = getAuth(app);
+export function getFirebaseApp(): FirebaseApp {
+  if (getApps().length > 0) {
+    return getApp();
+  }
+
+  const missing = REQUIRED_FIREBASE_VARS.filter(([, value]) => !value).map(
+    ([name]) => name
+  );
+
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing Firebase environment variables: ${missing.join(", ")}. Add them to .env.local or your deployment environment.`
+    );
+  }
+
+  return initializeApp(firebaseConfig);
+}
+
+/**
+ * Returns the browser-only Firebase Authentication instance lazily.
+ */
+export function getFirebaseAuth(): Auth {
+  return getAuth(getFirebaseApp());
+}

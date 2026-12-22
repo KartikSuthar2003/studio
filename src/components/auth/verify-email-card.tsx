@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { sendEmailVerification } from "firebase/auth";
 import { ArrowLeft, ArrowUpRight, MailCheck, RotateCw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { auth } from "@/lib/firebase";
+import { getFirebaseAuth } from "@/lib/firebase";
 import { useAuth } from "@/setup";
 import { AuthAlert, AuthLink } from "./auth-ui";
 
@@ -29,6 +29,7 @@ export function VerifyEmailCard() {
     setResending(true);
     setStatusMessage(null);
     try {
+      const auth = getFirebaseAuth();
       if (auth.currentUser) {
         await sendEmailVerification(auth.currentUser);
       }

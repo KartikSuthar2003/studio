@@ -10,7 +10,7 @@ import {
 } from "firebase/auth";
 import { Lock, Mail } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { auth } from "@/lib/firebase";
+import { getFirebaseAuth } from "@/lib/firebase";
 import { useAuth } from "@/setup";
 import {
   AuthAlert,
@@ -82,6 +82,7 @@ export function LoginForm() {
 
     setLoading(true);
     try {
+      const auth = getFirebaseAuth();
       await setPersistence(
         auth,
         rememberMe ? browserLocalPersistence : browserSessionPersistence
