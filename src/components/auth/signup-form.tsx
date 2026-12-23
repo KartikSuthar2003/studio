@@ -10,6 +10,7 @@ import {
 import { Lock, Mail, User } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { getFirebaseAuth } from "@/lib/firebase";
+import { syncUserProfile } from "@/lib/users";
 import { useAuth } from "@/setup";
 import {
   AuthAlert,
@@ -104,6 +105,7 @@ export function SignupForm() {
         password
       );
       await updateProfile(credential.user, { displayName: fullName.trim() });
+      await syncUserProfile(credential.user, fullName.trim());
       await sendEmailVerification(credential.user);
       router.push(`/verify-email?email=${encodeURIComponent(email.trim())}`);
     } catch (error) {

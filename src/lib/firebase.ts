@@ -1,5 +1,6 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
+import { getFirestore, type Firestore } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -17,6 +18,10 @@ const REQUIRED_FIREBASE_VARS = [
   ["NEXT_PUBLIC_FIREBASE_PROJECT_ID", firebaseConfig.projectId],
   ["NEXT_PUBLIC_FIREBASE_APP_ID", firebaseConfig.appId],
 ] as const;
+
+export function isFirebaseConfigured(): boolean {
+  return REQUIRED_FIREBASE_VARS.every(([, value]) => Boolean(value));
+}
 
 /**
  * Returns the singleton Firebase App instance, validating required public env vars
@@ -45,4 +50,11 @@ export function getFirebaseApp(): FirebaseApp {
  */
 export function getFirebaseAuth(): Auth {
   return getAuth(getFirebaseApp());
+}
+
+/**
+ * Returns the Cloud Firestore instance lazily.
+ */
+export function getFirebaseDb(): Firestore {
+  return getFirestore(getFirebaseApp());
 }

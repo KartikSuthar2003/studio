@@ -17,7 +17,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { getFirebaseAuth } from "@/lib/firebase";
+import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
+import { syncUserProfile } from "@/lib/users";
 import type { ResolvedTheme, ThemeMode } from "@/types";
 import {
   THEME_STORAGE_KEY,
@@ -133,19 +134,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const auth = getFirebaseAuth();
-    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
-      setUser(nextUser);
+    if (!isFirebaseConfigured()) {
+      if (process.env.NODE_ENV === "development") {
+        console.warn(
+          "Firebase is not configured. Add NEXT_PUBLIC_FIREBASE_* variables to .env.local or your deployment environment."
+        );
+      }
       setLoading(false);
-    });
-    return () => unsubscribe();
+      return;
+    }
+
+    try {
+      const auth = getFirebaseAuth();
+      const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+        setUser(nextUser);
+        setLoading(false);
+        if (nextUser) {
+          void syncUserProfile(nextUser).catch((error) => {
+            if (process.env.NODE_ENV === "development") {
+              console.error("Firestore user sync error:", error);
+            }
+          });
+        }
+      });
+      return () => unsubscribe();
+    } catch (error) {
+      if (process.env.NODE_ENV === "development") {
+        console.error("Firebase Auth initialization error:", error);
+      }
+      setLoading(false);
+    }
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
     const auth = getFirebaseAuth();
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
-    await signInWithPopup(auth, provider);
+    const credential = await signInWithPopup(auth, provider);
+    await syncUserProfile(credential.user);
   }, []);
 
   const logout = useCallback(async () => {

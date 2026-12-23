@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { FirebaseError } from "firebase/app";
 import { sendEmailVerification } from "firebase/auth";
 import { ArrowLeft, ArrowUpRight, MailCheck, RotateCw } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -17,6 +18,7 @@ export function VerifyEmailCard() {
   const [resending, setResending] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -28,13 +30,35 @@ export function VerifyEmailCard() {
     if (resending || cooldown > 0) return;
     setResending(true);
     setStatusMessage(null);
+    setErrorMessage(null);
     try {
       const auth = getFirebaseAuth();
-      if (auth.currentUser) {
-        await sendEmailVerification(auth.currentUser);
+      if (!auth.currentUser) {
+        setErrorMessage(
+          "Please sign in first to resend your verification email."
+        );
+        return;
       }
+      await sendEmailVerification(auth.currentUser);
       setStatusMessage("A new verification link has been sent.");
       setCooldown(30);
+    } catch (error) {
+      if (error instanceof FirebaseError) {
+        if (error.code === "auth/too-many-requests") {
+          setErrorMessage(
+            "Too many verification requests. Please wait a minute before trying again."
+          );
+          setCooldown(60);
+          return;
+        }
+        if (error.code === "auth/network-request-failed") {
+          setErrorMessage("Network error. Check your connection and try again.");
+          return;
+        }
+      }
+      setErrorMessage(
+        "Unable to resend verification email right now. Please try again."
+      );
     } finally {
       setResending(false);
     }
@@ -59,6 +83,7 @@ export function VerifyEmailCard() {
         </div>
       </div>
 
+      {errorMessage && <AuthAlert variant="error" message={errorMessage} />}
       {statusMessage && <AuthAlert variant="success" message={statusMessage} />}
 
       <div data-auth-reveal className="space-y-3">
